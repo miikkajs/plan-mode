@@ -13,7 +13,7 @@ An agent skill that makes a coding agent agree the shape of the work before it t
 ## What it does
 
 - Sizes the work first, so a trivial request stays trivial and an opt-out means the work happens now.
-- Grills the open questions before writing a plan, and sends the ones the repo can answer to explorer agents rather than to you.
+- Grills the open questions depth first with no question cap, re-asks vague answers, asks every call you can answer instead of assuming it, and sends the ones the repo can answer to explorer agents rather than to you.
 - Writes the plan in a fixed shape every time, so you read it the same way twice.
 - Takes approval as one literal word, Go. Nothing else starts the work, and any edit to the plan re-opens the gate.
 - Hands every implementation step to a subagent under a brief (goal, files in scope, what not to touch, the report wanted back), leaving the main agent version control, builds, tests and triage rather than code of its own.
