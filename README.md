@@ -14,13 +14,14 @@ An agent skill that makes a coding agent agree the shape of the work before it t
 
 - Sizes the work first, so a trivial request stays trivial and an opt-out means the work happens now.
 - Grills the open questions depth first with no question cap, re-asks vague answers, asks every call you can answer instead of assuming it, and sends the ones the repo can answer to explorer agents rather than to you.
-- Writes the plan in a fixed shape every time, so you read it the same way twice.
-- Takes approval as one literal word, Go. Nothing else starts the work, and any edit to the plan re-opens the gate.
+- Writes the plan in a fixed shape every time, so you read it the same way twice, with a short summary and the few things to know before you say Go right after the goal.
+- Takes approval as one literal word, Go. It runs every step back to back; add a stop if you want one ("Go, stop after step 2"). A plan edit without a Go re-opens the gate.
+- Opens the pull request as the first step, with the plan's steps as a checklist in its description, ticked as they finish.
 - Hands every implementation step to a subagent under a brief (goal, files in scope, what not to touch, the report wanted back), leaving the main agent version control, builds, tests and triage rather than code of its own.
 - Treats the plan's Steps table as the dispatch table: independent steps in parallel, dependent ones in order, the split stated in the plan. A host without subagents runs the same steps in order in the main context.
 - Names in the Steps table, per step, which agent runs it (one the host provides or the repo defines), the exact model and the effort level, so the plan means the same thing when another session executes it.
 - Opens the pull request in the plan's first step wherever the repo has a remote that takes one, so the work is visible from the first commit rather than at the end.
-- Executes in phases, reviewing each phase's diff at its boundary, with the review, the fixes and the verification dispatched out too.
+- Executes in phases, reviewing each phase's diff at its boundary, with the review, the fixes and the verification dispatched out too. Ordinary bugs the review finds are fixed without stopping; one that risks security or data stops the work.
 - Proves a bug before fixing it: a bug fix reproduces the bug end to end in the running thing before any fix step, with the exact steps and the failing observation written into the plan, and reruns those same steps on the fixed code. A bug that cannot be reproduced is named as such, with the reason and the evidence that stands in for it.
 - Saves screenshots of every end-to-end run, reproduction and verification alike, to a path the plan names, or the raw output where there is nothing to see.
 - Stops separately at a destructive step (deploy, delete, purge, drop, a `--commit` run, external send, force push, schema migration, anything irreversible), for its own yes after Go.
